@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Ibu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+            max-height: 90vh; /* maksimal 90% tinggi layar */
+            overflow-y: auto; /* bikin scroll vertikal */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .flower1 { top: 20px; left: 20px; animation-delay: 0s; }
+        .flower2 { top: 20px; right: 20px; animation-delay: 0.5s; }
+        .flower3 { bottom: 20px; left: 20px; animation-delay: 1s; }
+        .flower4 { bottom: 20px; right: 20px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            text-align: center;
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .greeting-card {
+            display: none;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .greeting-card.show {
+            display: block;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-header h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .card-header .name {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 20px 0;
+        }
+
+        .message {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .heart {
+            text-align: center;
+            font-size: 3em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .back-button {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .back-button:hover {
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .flower {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="flower flower1">🌸</span>
+        <span class="flower flower2">🌺</span>
+        <span class="flower flower3">🌷</span>
+        <span class="flower flower4">🌹</span>
+
+        <div id="inputSection">
+            <h1>🌸 Hari Ibu 🌸</h1>
+            <p class="subtitle">Ucapan Spesial untuk Ibu Tercinta</p>
+
+            <div class="input-section">
+                <label for="namaIbu">Masukkan Nama Ibu:</label>
+                <input type="text" id="namaIbu" placeholder="Contoh: Siti" autocomplete="off">
+            </div>
+
+            <button onclick="buatUcapan()">✨ Buat Ucapan ✨</button>
+        </div>
+
+        <div id="greetingCard" class="greeting-card">
+            <div class="card-header">
+                <h2>💐 Selamat Hari Ibu 💐</h2>
+                <div class="divider"></div>
+                <p class="name" id="displayName"></p>
+            </div>
+
+            <p class="message">Terima kasih yaaa maaa, buat semua yang mama lakuin <br>Tetap doain kami ya, walau kami nakal</p>
+            
+            <div class="divider"></div>
+
+            <p class="message">Tanpa mama, hidup kami mungkin chaos<br>Atau lebih buruk lagi</p>
+
+            <div class="image"><img src="Cat.jpg" alt="Cat"></div>
+
+            <p class="message">Doanya sederhana:<br>Sehat dan bahagia selalu serta panjang umurnya</p>
+
+            <div class="divider"></div>
+
+            <p class="message" style="font-size: 1.3em; font-weight: bold; color: #764ba2;">Kami mencintaimu, <span id="displayName2"></span>! 💕</p>
+
+            <button class="back-button" onclick="kembali()">🔄 Buat Ucapan Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('namaIbu');
+        
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                buatUcapan();
+            }
+        });
+
+        function buatUcapan() {
+            const nama = input.value.trim();
+            
+            if (nama === '') {
+                alert('⚠️ Mohon masukkan nama ibu terlebih dahulu!');
+                input.focus();
+                return;
+            }
+
+            document.getElementById('displayName').textContent = `Ibu ${nama}`;
+            document.getElementById('displayName2').textContent = `Ibu ${nama}`;
+            
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('greetingCard').classList.add('show');
+        }
+
+        function kembali() {
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('greetingCard').classList.remove('show');
+            input.value = '';
+            input.focus();
+        }
+
+        window.onload = function() {
+            input.focus();
+        };
+    </script>
+</body>
+</html>
